@@ -1,0 +1,712 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+    background-size: 400% 400%;
+    animation: gradientShift 8s ease-in-out infinite;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+.container {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+}
+
+/* Background Elements */
+.background-elements {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Mandala Patterns */
+.mandala {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.1;
+    animation: rotate 20s linear infinite;
+}
+
+.mandala-1 {
+    width: 300px;
+    height: 300px;
+    top: 10%;
+    left: 10%;
+    background: conic-gradient(from 0deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3, #ff6b6b);
+    animation-duration: 25s;
+}
+
+.mandala-2 {
+    width: 200px;
+    height: 200px;
+    top: 60%;
+    right: 15%;
+    background: conic-gradient(from 45deg, #ff9ff3, #48dbfb, #feca57, #ff6b6b, #ff9ff3);
+    animation-duration: 30s;
+    animation-direction: reverse;
+}
+
+.mandala-3 {
+    width: 150px;
+    height: 150px;
+    bottom: 20%;
+    left: 20%;
+    background: conic-gradient(from 90deg, #feca57, #ff6b6b, #ff9ff3, #48dbfb, #feca57);
+    animation-duration: 35s;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Floating Rakhis */
+.floating-rakhi {
+    position: absolute;
+    animation: float 6s ease-in-out infinite;
+}
+
+.rakhi-1 {
+    top: 15%;
+    left: 20%;
+    animation-delay: 0s;
+}
+
+.rakhi-2 {
+    top: 25%;
+    right: 25%;
+    animation-delay: 2s;
+}
+
+.rakhi-3 {
+    bottom: 30%;
+    left: 60%;
+    animation-delay: 4s;
+}
+
+.rakhi-design {
+    width: 40px;
+    height: 60px;
+    position: relative;
+    transform: rotate(-15deg);
+}
+
+.rakhi-center {
+    width: 20px;
+    height: 20px;
+    background: radial-gradient(circle, #ffd700, #ff6b6b);
+    border-radius: 50%;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.rakhi-beads {
+    width: 2px;
+    height: 25px;
+    background: linear-gradient(to bottom, #ff6b6b, #feca57, #48dbfb);
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.rakhi-tassel {
+    width: 8px;
+    height: 15px;
+    background: linear-gradient(to bottom, #ffd700, #ff6b6b);
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 0 0 4px 4px;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(-15deg); }
+    50% { transform: translateY(-20px) rotate(-15deg); }
+}
+
+/* Floating Flowers */
+.floating-flower {
+    position: absolute;
+    font-size: 2rem;
+    animation: floatFlower 8s ease-in-out infinite;
+    opacity: 0.7;
+}
+
+.flower-1 {
+    top: 10%;
+    right: 10%;
+    animation-delay: 0s;
+}
+
+.flower-2 {
+    top: 70%;
+    left: 10%;
+    animation-delay: 2s;
+}
+
+.flower-3 {
+    bottom: 20%;
+    right: 20%;
+    animation-delay: 4s;
+}
+
+.flower-4 {
+    top: 40%;
+    left: 5%;
+    animation-delay: 6s;
+}
+
+@keyframes floatFlower {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-30px) rotate(180deg); }
+}
+
+/* Card Container */
+.card-container {
+    position: relative;
+    z-index: 10;
+    transform-style: preserve-3d;
+    animation: cardEntrance 1.5s ease-out;
+    pointer-events: auto;
+}
+
+@keyframes cardEntrance {
+    0% {
+        opacity: 0;
+        transform: scale(0.3) rotateY(180deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotateY(0deg);
+    }
+}
+
+/* Main Card */
+.card {
+    width: 400px;
+    height: 500px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    transform: rotateY(0deg);
+    z-index: 100;
+}
+
+.card.opened {
+    transform: rotateY(180deg) !important;
+}
+
+/* Card Front */
+.card-front {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    background: linear-gradient(135deg, #ff6b6b, #feca57);
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    border: 3px solid #fff;
+    transform: rotateY(0deg);
+}
+
+.card-front::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="10" r="0.5" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+    opacity: 0.3;
+}
+
+.card-front-content {
+    text-align: center;
+    color: white;
+    z-index: 2;
+    position: relative;
+}
+
+.rakhi-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.card-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.card-subtitle {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    animation: fadeInOut 2s ease-in-out infinite;
+}
+
+.auto-open-indicator {
+    margin-top: 1rem;
+    opacity: 0.8;
+    animation: fadeInOut 2s ease-in-out infinite;
+    transition: opacity 0.5s ease-out;
+}
+
+.auto-open-indicator.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.countdown-text {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 300;
+}
+
+#countdown {
+    font-weight: 600;
+    color: #fff;
+    animation: countdownPulse 1s ease-in-out infinite;
+    display: inline-block;
+    min-width: 1.2em;
+    text-align: center;
+}
+
+@keyframes countdownPulse {
+    0%, 100% { 
+        transform: scale(1); 
+        color: #fff;
+    }
+    50% { 
+        transform: scale(1.2); 
+        color: #ffd700;
+    }
+}
+
+@keyframes fadeInOut {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+}
+
+.sparkles {
+    margin-top: 2rem;
+}
+
+.sparkle {
+    display: inline-block;
+    margin: 0 0.5rem;
+    animation: sparkle 1.5s ease-in-out infinite;
+}
+
+.sparkle:nth-child(2) {
+    animation-delay: 0.5s;
+}
+
+.sparkle:nth-child(3) {
+    animation-delay: 1s;
+}
+
+@keyframes sparkle {
+    0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.7; }
+    50% { transform: scale(1.2) rotate(180deg); opacity: 1; }
+}
+
+/* Card Inside */
+.card-inside {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    transform: rotateY(180deg);
+    background: linear-gradient(135deg, #fff5f5, #ffeaa7);
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    border: 3px solid #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.card-inside::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="floral" width="50" height="50" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="2" fill="rgba(255,107,107,0.1)"/><circle cx="10" cy="10" r="1" fill="rgba(254,202,87,0.1)"/><circle cx="40" cy="40" r="1" fill="rgba(72,219,251,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23floral)"/></svg>');
+    opacity: 0.4;
+}
+
+.card-inside-content {
+    text-align: center;
+    color: #2c3e50;
+    z-index: 2;
+    position: relative;
+    padding: 2rem;
+}
+
+.greeting-container {
+    margin-bottom: 2rem;
+}
+
+.greeting {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #e74c3c;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    animation: greetingAppear 1s ease-out 0.5s both;
+}
+
+@keyframes greetingAppear {
+    0% {
+        opacity: 0;
+        transform: translateY(30px) scale(0.8);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.greeting-decoration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.decoration-line {
+    height: 2px;
+    width: 60px;
+    background: linear-gradient(to right, transparent, #e74c3c, transparent);
+    animation: lineExpand 1s ease-out 1s both;
+}
+
+.decoration-line.left {
+    transform: translateX(-20px);
+}
+
+.decoration-line.right {
+    transform: translateX(20px);
+}
+
+@keyframes lineExpand {
+    0% {
+        width: 0;
+        opacity: 0;
+    }
+    100% {
+        width: 60px;
+        opacity: 1;
+    }
+}
+
+.decoration-dot {
+    font-size: 1.5rem;
+    color: #e74c3c;
+    animation: dotPulse 2s ease-in-out infinite;
+}
+
+@keyframes dotPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+}
+
+/* Rakhi Display */
+.rakhi-display {
+    margin: 2rem 0;
+    animation: rakhiAppear 1s ease-out 1.5s both;
+}
+
+@keyframes rakhiAppear {
+    0% {
+        opacity: 0;
+        transform: scale(0) rotate(180deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+.rakhi-main {
+    width: 80px;
+    height: 120px;
+    margin: 0 auto;
+    position: relative;
+    animation: rakhiFloat 3s ease-in-out infinite;
+}
+
+@keyframes rakhiFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+.rakhi-center-main {
+    width: 40px;
+    height: 40px;
+    background: radial-gradient(circle, #ffd700, #ff6b6b);
+    border-radius: 50%;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    border: 2px solid #fff;
+}
+
+.rakhi-gem {
+    width: 12px;
+    height: 12px;
+    background: radial-gradient(circle, #fff, #ffd700);
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.rakhi-beads-main {
+    width: 4px;
+    height: 50px;
+    background: linear-gradient(to bottom, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+    position: absolute;
+    top: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 2px;
+}
+
+.rakhi-tassel-main {
+    width: 16px;
+    height: 30px;
+    background: linear-gradient(to bottom, #ffd700, #ff6b6b);
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+/* Message */
+.message {
+    margin-top: 2rem;
+    animation: messageAppear 1s ease-out 2s both;
+}
+
+@keyframes messageAppear {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message p {
+    font-size: 1.2rem;
+    color: #2c3e50;
+    margin-bottom: 1rem;
+}
+
+.heart {
+    font-size: 2rem;
+    animation: heartBeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+/* Interactive Elements */
+.interactive-elements {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.floating-hearts {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.heart-float {
+    position: absolute;
+    font-size: 1.5rem;
+    animation: heartFloat 6s ease-in-out infinite;
+    opacity: 0;
+}
+
+.heart-float:nth-child(1) {
+    top: 20%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.heart-float:nth-child(2) {
+    top: 30%;
+    right: 15%;
+    animation-delay: 1s;
+}
+
+.heart-float:nth-child(3) {
+    bottom: 25%;
+    left: 20%;
+    animation-delay: 2s;
+}
+
+.heart-float:nth-child(4) {
+    bottom: 35%;
+    right: 25%;
+    animation-delay: 3s;
+}
+
+.heart-float:nth-child(5) {
+    top: 50%;
+    left: 50%;
+    animation-delay: 4s;
+}
+
+@keyframes heartFloat {
+    0% {
+        opacity: 0;
+        transform: translateY(0) scale(0);
+    }
+    20% {
+        opacity: 1;
+        transform: translateY(-20px) scale(1);
+    }
+    80% {
+        opacity: 1;
+        transform: translateY(-100px) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-150px) scale(0);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .card {
+        width: 300px;
+        height: 400px;
+    }
+    
+    .greeting {
+        font-size: 2.2rem;
+    }
+    
+    .card-title {
+        font-size: 2rem;
+    }
+    
+    .rakhi-main {
+        width: 60px;
+        height: 90px;
+    }
+    
+    .rakhi-center-main {
+        width: 30px;
+        height: 30px;
+    }
+}
+
+@media (max-width: 480px) {
+    .card {
+        width: 280px;
+        height: 380px;
+    }
+    
+    .greeting {
+        font-size: 1.8rem;
+    }
+    
+    .card-title {
+        font-size: 1.6rem;
+    }
+}
+
+/* Hover Effects */
+.card:not(.opened):hover .card-front {
+    transform: scale(1.02);
+    transition: transform 0.3s ease;
+}
+
+.card:not(.opened):hover .sparkle {
+    animation: sparkle 0.5s ease-in-out;
+}
+
+/* Loading Animation */
+.card-container::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    background: linear-gradient(45deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+    border-radius: 25px;
+    z-index: -1;
+    opacity: 0;
+    animation: borderGlow 2s ease-in-out infinite;
+}
+
+@keyframes borderGlow {
+    0%, 100% { opacity: 0; }
+    50% { opacity: 0.3; }
+} 
